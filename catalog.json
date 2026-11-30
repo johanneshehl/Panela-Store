@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-30T22:14:38.287Z",
+  "generatedAt": "2026-11-30T22:21:09.550Z",
   "apps": [
     {
       "id": "guard",
@@ -1279,6 +1279,65 @@
           },
           "sizeBytes": 256004203,
           "publishedAt": "2026-11-30T20:49:24.360Z"
+        }
+      ]
+    },
+    {
+      "id": "shell",
+      "versions": [
+        {
+          "manifest": {
+            "id": "shell",
+            "name": "Shell",
+            "version": "1.0.0",
+            "tagline": "Ein Terminal auf deinem Server – direkt in Panela",
+            "description": "Mit Shell öffnest du ein Terminal auf deinem Server, ohne SSH und ohne extra Programm – direkt im Browser.\n\nAls Admin hast du zwei Möglichkeiten: eine Admin-Shell mit root-Rechten für alles, was den Server betrifft, und eine normale Shell als einer der Benutzer auf dem Server. Panela-Benutzer ohne Admin-Rechte bekommen nur eine normale Shell – als der Server-Benutzer, der genauso heißt wie sie.\n\nMehrere Shells laufen nebeneinander in Tabs. Wechselst du in Panela kurz die Seite, laufen sie weiter. Jede geöffnete Shell landet im Protokoll und bei Notify.\n\nWichtig: Die App bekommt dafür Vollzugriff auf den Server. Installiere sie nur, wenn du das willst.",
+            "author": "Panela",
+            "panela": {
+              "min": "0.9.0"
+            },
+            "icon": "terminal",
+            "color": "teal",
+            "screenshots": [
+              {
+                "file": "screenshots/shell/1.0.0/shell.jpg",
+                "sha256": "5851ba3adbcda6530ab7cd2060c0d86a106a8564850c98454959f0fdf0252528",
+                "caption": "Admin-Shell direkt in Panela"
+              }
+            ],
+            "changelog": [
+              {
+                "version": "1.0.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Erste Version: Admin-Shell (root) und normale Shell als Benutzer des Servers",
+                  "Mehrere Shells in Tabs, laufen beim Seitenwechsel weiter",
+                  "Protokoll und Meldung an Notify bei jeder geöffneten Shell"
+                ]
+              }
+            ],
+            "containers": {
+              "main": {
+                "ui": {
+                  "port": 3000
+                },
+                "volumes": {
+                  "data": "/data"
+                },
+                "limits": {
+                  "ram": "256M",
+                  "cpu": 1
+                },
+                "image": "ghcr.io/johanneshehl/panela-shell-main@sha256:7d8a7c80ffe4fb8e38474404dbd118ef02519b7159ceaf9c04a8bf64f93f2fa5"
+              }
+            },
+            "permissions": [
+              "host.root",
+              "events.publish"
+            ]
+          },
+          "sizeBytes": 330154102,
+          "publishedAt": "2026-11-30T22:21:09.549Z"
         }
       ]
     },
