@@ -5,10 +5,50 @@
       "manifest": {
         "id": "hello",
         "name": "Hallo Welt",
-        "version": "1.1.0",
-        "description": "Beispiel-App: zeigt, wie eine App mit Panela redet. Mit eigenem Redis-Cache als zweitem Container.",
+        "version": "1.2.0",
+        "tagline": "Beispiel-App zum Lernen, wie Apps mit Panela reden",
+        "description": "Hallo Welt ist eine kleine Lern-App. Sie zeigt alle Bausteine, die eine Panela-App braucht, und ist ein guter Startpunkt für eigene Apps.\n\nSie läuft eingebettet im Panel, kennt den angemeldeten Benutzer und fragt Panela nach den Server-Werten. Über einen Knopf meldet sie ein Ereignis an Panela, über einen anderen verschickt sie eine Nachricht über Notify.\n\nDazu hat sie einen eigenen Redis-Cache als zweiten Container, der nur für sie erreichbar ist, und öffnet einen öffentlichen Port mit einem kleinen Gruß.\n\nDen Quellcode findest du im Panela-Repo unter apps/hello.",
+        "author": "Panela",
         "icon": "wave",
         "color": "teal",
+        "screenshots": [
+          {
+            "file": "screenshots/hello/hallo.jpg",
+            "sha256": "d7fe6d7d5ff5c4a71ee459bc05c8efaf4a927c5db57e9020f94baf40fcb22c62",
+            "caption": "Die App im Panel"
+          }
+        ],
+        "changelog": [
+          {
+            "version": "1.2.0",
+            "date": "2026-11-30",
+            "changes": [
+              "Neues Milchglas-Design passend zu Panela"
+            ]
+          },
+          {
+            "version": "1.1.0",
+            "date": "2026-11-30",
+            "changes": [
+              "Knopf „Benachrichtigung schicken“ über Notify",
+              "Oberfläche nur noch über Panela erreichbar"
+            ]
+          },
+          {
+            "version": "1.0.1",
+            "date": "2026-11-30",
+            "changes": [
+              "Stoppt sauber, wenn Panela die App beendet"
+            ]
+          },
+          {
+            "version": "1.0.0",
+            "date": "2026-11-30",
+            "changes": [
+              "Erste Version mit Redis-Cache und Panela-API"
+            ]
+          }
+        ],
         "containers": {
           "main": {
             "ui": {
@@ -25,7 +65,7 @@
               "ram": "128M",
               "cpu": 0.5
             },
-            "image": "ghcr.io/johanneshehl/panela-hello-main@sha256:cc24a190ff61b26db4d592166ec1ada6b2f4a577fa0e68942507e73e0aad0865"
+            "image": "ghcr.io/johanneshehl/panela-hello-main@sha256:d13047570ea9d904366c4c5a51dae5dc2ecad71783d7c85a2e7313a7fde5c5b1"
           },
           "cache": {
             "image": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
@@ -63,18 +103,60 @@
           "notify"
         ]
       },
-      "sizeBytes": 297109483,
-      "publishedAt": "2026-11-30T16:15:26.801Z"
+      "sizeBytes": 297109589,
+      "publishedAt": "2026-11-30T16:32:10.630Z"
     },
     {
       "manifest": {
         "id": "notify",
         "name": "Notify",
-        "version": "1.1.0",
-        "description": "Benachrichtigungen über Discord, Telegram oder Webhooks: bei Abstürzen, Systemwarnungen und Logins, dazu regelmäßige Statusberichte mit Uptime. Jede App kann darüber Nachrichten verschicken.",
+        "version": "1.2.0",
+        "tagline": "Benachrichtigungen über Discord, Telegram und Webhooks",
+        "description": "Notify sagt dir Bescheid, wenn auf deinem Server etwas passiert – direkt auf dem Handy über Discord oder Telegram, oder an einen eigenen Webhook.\n\nDu bekommst eine Nachricht, wenn eine App abstürzt (und wenn sie wieder läuft), wenn Speicher, RAM oder CPU am Limit sind oder wenn sich jemand mit einem falschen Passwort anmelden will. Für jeden Kanal legst du selbst fest, welche Meldungen er bekommt.\n\nAuf Wunsch schickt Notify jeden Tag oder jede Woche einen Statusbericht mit Server-Werten, Panela und allen Apps – inklusive Laufzeit und Neustarts.\n\nAndere Apps können über Notify eigene Nachrichten verschicken. Darum empfiehlt Panela, Notify als Erstes zu installieren.",
+        "author": "Panela",
         "recommended": true,
         "icon": "bell",
         "color": "sky",
+        "screenshots": [
+          {
+            "file": "screenshots/notify/status.jpg",
+            "sha256": "cfccb415e16b8138bf864f90a87ba6a3a745cccc66343322dae8c1d774a5b74c",
+            "caption": "Status-Übersicht und Statusbericht"
+          },
+          {
+            "file": "screenshots/notify/kanaele.jpg",
+            "sha256": "b6a58aa57a2b40ce07b00895eb8d0650913615535ba4811c457e6a190c7cb13a",
+            "caption": "Kanäle und was sie melden"
+          }
+        ],
+        "changelog": [
+          {
+            "version": "1.2.0",
+            "date": "2026-11-30",
+            "changes": [
+              "Neues Milchglas-Design passend zu Panela",
+              "Screenshots und Beschreibung für den Store"
+            ]
+          },
+          {
+            "version": "1.1.0",
+            "date": "2026-11-30",
+            "changes": [
+              "Status-Übersicht: Server, Panela und alle Apps mit Laufzeit und Neustarts",
+              "Statusbericht täglich oder wöchentlich, mit Uhrzeit und Zeitzone",
+              "Meldung, wenn eine abgestürzte App wieder läuft"
+            ]
+          },
+          {
+            "version": "1.0.0",
+            "date": "2026-11-30",
+            "changes": [
+              "Erste Version: Discord, Telegram und Webhooks",
+              "Kategorien pro Kanal, Testnachricht, Verlauf",
+              "Service „notify“ für andere Apps"
+            ]
+          }
+        ],
         "containers": {
           "main": {
             "ui": {
@@ -87,7 +169,7 @@
               "ram": "128M",
               "cpu": 0.5
             },
-            "image": "ghcr.io/johanneshehl/panela-notify-main@sha256:669032c4171bfee12996e649173b54685c56c1220ebb39b052c59e168623cefd"
+            "image": "ghcr.io/johanneshehl/panela-notify-main@sha256:44f765e8e87b99371690317842c7aaf94f3569cdaa4549e660d398aad6c5bbd2"
           }
         },
         "permissions": [
@@ -102,9 +184,9 @@
           "*"
         ]
       },
-      "sizeBytes": 239174257,
-      "publishedAt": "2026-11-30T16:15:11.903Z"
+      "sizeBytes": 239174369,
+      "publishedAt": "2026-11-30T16:32:02.514Z"
     }
   ],
-  "generatedAt": "2026-11-30T16:15:26.803Z"
+  "generatedAt": "2026-11-30T16:32:10.632Z"
 }
