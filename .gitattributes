@@ -1,0 +1,3 @@
+# Katalog ist signiert: Git darf nichts veraendern (auch keine Zeilenenden)
+catalog.json -text
+catalog.json.sig -text

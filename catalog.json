@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "apps": [
+    {
+      "manifest": {
+        "id": "hello",
+        "name": "Hallo Welt",
+        "version": "1.1.0",
+        "description": "Beispiel-App: zeigt, wie eine App mit Panela redet. Mit eigenem Redis-Cache als zweitem Container.",
+        "icon": "wave",
+        "color": "teal",
+        "containers": {
+          "main": {
+            "ui": {
+              "port": 3000
+            },
+            "env": {
+              "REDIS_HOST": "cache",
+              "REDIS_PASSWORD": "${secret:redis_password}"
+            },
+            "dependsOn": [
+              "cache"
+            ],
+            "limits": {
+              "ram": "128M",
+              "cpu": 0.5
+            },
+            "image": "ghcr.io/johanneshehl/panela-hello-main@sha256:cc24a190ff61b26db4d592166ec1ada6b2f4a577fa0e68942507e73e0aad0865"
+          },
+          "cache": {
+            "image": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+            "command": [
+              "redis-server",
+              "--requirepass",
+              "${secret:redis_password}",
+              "--appendonly",
+              "yes"
+            ],
+            "volumes": {
+              "data": "/data"
+            },
+            "limits": {
+              "ram": "64M",
+              "cpu": 0.25
+            }
+          }
+        },
+        "ports": [
+          {
+            "name": "greeting",
+            "container": "main",
+            "internal": 3001,
+            "default": 8090,
+            "protocol": "tcp"
+          }
+        ],
+        "permissions": [
+          "system.read",
+          "events.publish",
+          "notify.send"
+        ],
+        "uses": [
+          "notify"
+        ]
+      },
+      "sizeBytes": 297109483,
+      "publishedAt": "2026-11-30T16:15:26.801Z"
+    },
+    {
+      "manifest": {
+        "id": "notify",
+        "name": "Notify",
+        "version": "1.1.0",
+        "description": "Benachrichtigungen über Discord, Telegram oder Webhooks: bei Abstürzen, Systemwarnungen und Logins, dazu regelmäßige Statusberichte mit Uptime. Jede App kann darüber Nachrichten verschicken.",
+        "recommended": true,
+        "icon": "bell",
+        "color": "sky",
+        "containers": {
+          "main": {
+            "ui": {
+              "port": 3000
+            },
+            "volumes": {
+              "data": "/data"
+            },
+            "limits": {
+              "ram": "128M",
+              "cpu": 0.5
+            },
+            "image": "ghcr.io/johanneshehl/panela-notify-main@sha256:669032c4171bfee12996e649173b54685c56c1220ebb39b052c59e168623cefd"
+          }
+        },
+        "permissions": [
+          "events.subscribe",
+          "system.read",
+          "apps.read"
+        ],
+        "provides": [
+          "notify"
+        ],
+        "subscribes": [
+          "*"
+        ]
+      },
+      "sizeBytes": 239174257,
+      "publishedAt": "2026-11-30T16:15:11.903Z"
+    }
+  ],
+  "generatedAt": "2026-11-30T16:15:26.803Z"
+}
