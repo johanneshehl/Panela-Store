@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-30T16:45:59.198Z",
+  "generatedAt": "2026-11-30T20:49:24.362Z",
   "apps": [
     {
       "id": "hello",
@@ -402,6 +402,91 @@
           },
           "sizeBytes": 239174257,
           "publishedAt": "2026-11-30T16:15:11.903Z"
+        }
+      ]
+    },
+    {
+      "id": "proxy",
+      "versions": [
+        {
+          "manifest": {
+            "id": "proxy",
+            "name": "Reverse Proxy",
+            "version": "1.0.0",
+            "tagline": "Domains auf Panela und Apps weiterleiten – mit HTTPS",
+            "description": "Der Reverse Proxy nimmt alle Anfragen auf Port 80 und 443 entgegen und leitet sie anhand der Domain weiter: panel.beispiel.de an Panela, blog.beispiel.de an eine App, home.beispiel.de an ein Gerät in deinem Netz.\n\nHTTPS-Zertifikate holt er sich automatisch von Let's Encrypt und erneuert sie rechtzeitig. Für das Heimnetz gehen auch selbst signierte oder eigene Zertifikate.\n\nSteht Panela hinter dem Proxy, bekommt Panela die echte IP der Besucher – die Login-Sperre und die Meldungen in Notify zeigen dann die richtige Adresse. Andere Apps können sich über den Service „proxy“ selbst eine Domain einrichten.",
+            "author": "Panela",
+            "panela": {
+              "min": "0.6.0"
+            },
+            "icon": "globe",
+            "color": "teal",
+            "screenshots": [
+              {
+                "file": "screenshots/proxy/1.0.0/routen.jpg",
+                "sha256": "4f45e48f9e07877743619971a81a98193071671dc19e830bed9696ac47672783",
+                "caption": "Routen mit Ziel, Zertifikat und Anfragen"
+              },
+              {
+                "file": "screenshots/proxy/1.0.0/einstellungen.jpg",
+                "sha256": "b4e985b4ee5f7bdb9a3d765c6e70c29b78eb195e2fdfbd907a3b31aa73336613",
+                "caption": "Let's Encrypt einrichten"
+              }
+            ],
+            "changelog": [
+              {
+                "version": "1.0.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Erste Version: Domains an Panela, Apps oder Adressen weiterleiten",
+                  "HTTPS mit Let's Encrypt (automatisch erneuert), selbst signiert oder eigenes Zertifikat",
+                  "WebSockets, Umleitung auf HTTPS, Protokoll der letzten Anfragen",
+                  "Service „proxy“: Apps richten sich selbst eine Domain ein"
+                ]
+              }
+            ],
+            "containers": {
+              "main": {
+                "ui": {
+                  "port": 3000
+                },
+                "volumes": {
+                  "data": "/data"
+                },
+                "limits": {
+                  "ram": "256M",
+                  "cpu": 1
+                },
+                "image": "ghcr.io/johanneshehl/panela-proxy-main@sha256:b519a60e50ed1c99f02f30f158abcd4f38d00fdbcf82836649c5082a23bd945c"
+              }
+            },
+            "ports": [
+              {
+                "name": "http",
+                "container": "main",
+                "internal": 8080,
+                "default": 80,
+                "protocol": "tcp"
+              },
+              {
+                "name": "https",
+                "container": "main",
+                "internal": 8443,
+                "default": 443,
+                "protocol": "tcp"
+              }
+            ],
+            "permissions": [
+              "apps.read",
+              "events.publish",
+              "proxy.forward"
+            ],
+            "provides": [
+              "proxy"
+            ]
+          },
+          "sizeBytes": 256004203,
+          "publishedAt": "2026-11-30T20:49:24.360Z"
         }
       ]
     }
