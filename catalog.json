@@ -110,7 +110,7 @@
       "manifest": {
         "id": "notify",
         "name": "Notify",
-        "version": "1.2.0",
+        "version": "1.3.0",
         "tagline": "Benachrichtigungen über Discord, Telegram und Webhooks",
         "description": "Notify sagt dir Bescheid, wenn auf deinem Server etwas passiert – direkt auf dem Handy über Discord oder Telegram, oder an einen eigenen Webhook.\n\nDu bekommst eine Nachricht, wenn eine App abstürzt (und wenn sie wieder läuft), wenn Speicher, RAM oder CPU am Limit sind oder wenn sich jemand mit einem falschen Passwort anmelden will. Für jeden Kanal legst du selbst fest, welche Meldungen er bekommt.\n\nAuf Wunsch schickt Notify jeden Tag oder jede Woche einen Statusbericht mit Server-Werten, Panela und allen Apps – inklusive Laufzeit und Neustarts.\n\nAndere Apps können über Notify eigene Nachrichten verschicken. Darum empfiehlt Panela, Notify als Erstes zu installieren.",
         "author": "Panela",
@@ -130,6 +130,13 @@
           }
         ],
         "changelog": [
+          {
+            "version": "1.3.0",
+            "date": "2026-11-30",
+            "changes": [
+              "Neue Kategorie „Updates“: Meldung, wenn eine neue App-Version bereitsteht, installiert wurde oder fehlgeschlagen ist"
+            ]
+          },
           {
             "version": "1.2.0",
             "date": "2026-11-30",
@@ -169,7 +176,7 @@
               "ram": "128M",
               "cpu": 0.5
             },
-            "image": "ghcr.io/johanneshehl/panela-notify-main@sha256:44f765e8e87b99371690317842c7aaf94f3569cdaa4549e660d398aad6c5bbd2"
+            "image": "ghcr.io/johanneshehl/panela-notify-main@sha256:037dee09a566bfde6eb13770fc379937e406ad3122ed75fac27e2cda75affe2c"
           }
         },
         "permissions": [
@@ -184,9 +191,9 @@
           "*"
         ]
       },
-      "sizeBytes": 239174369,
-      "publishedAt": "2026-11-30T16:32:02.514Z"
+      "sizeBytes": 239174444,
+      "publishedAt": "2026-11-30T16:41:15.834Z"
     }
   ],
-  "generatedAt": "2026-11-30T16:32:10.632Z"
+  "generatedAt": "2026-11-30T16:41:15.835Z"
 }
