@@ -1,10 +1,93 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-30T21:56:58.793Z",
+  "generatedAt": "2026-11-30T22:11:25.656Z",
   "apps": [
     {
       "id": "guard",
       "versions": [
+        {
+          "manifest": {
+            "id": "guard",
+            "name": "Auth Guard",
+            "version": "1.1.0",
+            "tagline": "Weitere Benutzer, Zwei-Faktor-Anmeldung und Login-Schutz für Websites",
+            "description": "Mit dem Auth Guard bist du nicht mehr allein in Panela: Lege weitere Benutzer an – als Admin mit allen Rechten oder als Benutzer, der nur die Apps sieht, die du ihm freigibst.\n\nAlle Konten lassen sich mit Zwei-Faktor-Anmeldung schützen, auch dein Admin aus der Einrichtung: Zum Passwort kommt ein Code aus einer Authenticator-App wie Aegis oder Google Authenticator. Für den Notfall gibt es Wiederherstellungscodes.\n\nDazu bringt der Auth Guard ein Login-Portal mit. Im Reverse Proxy stellst du eine Website auf „Nur mit Login“ – dann kommen nur noch angemeldete Benutzer hinein, für alle Websites unter deiner Domain mit einer einzigen Anmeldung.",
+            "author": "Panela",
+            "panela": {
+              "min": "0.8.0"
+            },
+            "icon": "shield",
+            "color": "teal",
+            "screenshots": [
+              {
+                "file": "screenshots/guard/1.1.0/benutzer.jpg",
+                "sha256": "55c07ff39697130bf0e1f3b3d64b4bc8ad8d0b9abb91e560fb511f94dedae1af",
+                "caption": "Benutzer mit Rollen, Apps und Zwei-Faktor"
+              },
+              {
+                "file": "screenshots/guard/1.1.0/konto.jpg",
+                "sha256": "d27bb3930d95a8569c5db6c1e3f5a635ec293426efec68596326077da1a50079",
+                "caption": "Zwei-Faktor fürs eigene Konto"
+              },
+              {
+                "file": "screenshots/guard/1.1.0/login.jpg",
+                "sha256": "417e145824dd4f44a5da26f2cf604c36bf1cc2c00e7c61a35890d58ef7d9b89e",
+                "caption": "Panela-Login mit Code"
+              }
+            ],
+            "changelog": [
+              {
+                "version": "1.1.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Schalter „Alle Websites schützen“: jede Route im Reverse Proxy verlangt einen Login"
+                ]
+              },
+              {
+                "version": "1.0.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Erste Version: weitere Benutzer mit Rollen (Admin / Benutzer mit freigegebenen Apps)",
+                  "Zwei-Faktor-Anmeldung (TOTP) mit QR-Code und Wiederherstellungscodes",
+                  "Login-Portal: Websites hinter dem Reverse Proxy nur für angemeldete Benutzer"
+                ]
+              }
+            ],
+            "containers": {
+              "main": {
+                "ui": {
+                  "port": 3000
+                },
+                "volumes": {
+                  "data": "/data"
+                },
+                "limits": {
+                  "ram": "128M",
+                  "cpu": 0.5
+                },
+                "image": "ghcr.io/johanneshehl/panela-guard-main@sha256:28a9066988426f7ae5cc60d26f523b34bd0e2231f50cbbf403a63ae93f6ff79c"
+              }
+            },
+            "ports": [
+              {
+                "name": "portal",
+                "container": "main",
+                "internal": 9090,
+                "default": 9091,
+                "protocol": "tcp"
+              }
+            ],
+            "permissions": [
+              "apps.read",
+              "events.publish"
+            ],
+            "provides": [
+              "auth"
+            ]
+          },
+          "sizeBytes": 245588784,
+          "publishedAt": "2026-11-30T22:11:19.571Z"
+        },
         {
           "manifest": {
             "id": "guard",
@@ -489,6 +572,124 @@
     {
       "id": "proxy",
       "versions": [
+        {
+          "manifest": {
+            "id": "proxy",
+            "name": "Reverse Proxy",
+            "version": "1.4.0",
+            "tagline": "Domains und Ports an Panela und Apps weiterleiten – mit HTTPS",
+            "description": "Der Reverse Proxy nimmt alle Anfragen auf Port 80 und 443 entgegen und leitet sie anhand der Domain weiter: panel.beispiel.de an Panela, blog.beispiel.de an eine App, home.beispiel.de an ein Gerät in deinem Netz.\n\nDazu leitet er ganze Ports weiter, egal welches Protokoll: TCP, UDP oder beides – zum Beispiel Port 25565 an einen Minecraft-Server. Den Port öffnet Panela dafür auf dem Server.\n\nHTTPS-Zertifikate holt er sich automatisch von Let's Encrypt und erneuert sie rechtzeitig. Für das Heimnetz gehen auch selbst signierte oder eigene Zertifikate.\n\nSteht Panela hinter dem Proxy, bekommt Panela die echte IP der Besucher – die Login-Sperre und die Meldungen in Notify zeigen dann die richtige Adresse. Andere Apps können sich über den Service „proxy“ selbst eine Domain einrichten.",
+            "author": "Panela",
+            "panela": {
+              "min": "0.7.0"
+            },
+            "icon": "globe",
+            "color": "teal",
+            "screenshots": [
+              {
+                "file": "screenshots/proxy/1.4.0/routen.jpg",
+                "sha256": "4f45e48f9e07877743619971a81a98193071671dc19e830bed9696ac47672783",
+                "caption": "Routen mit Ziel, Zertifikat und Anfragen"
+              },
+              {
+                "file": "screenshots/proxy/1.4.0/einstellungen.jpg",
+                "sha256": "b4e985b4ee5f7bdb9a3d765c6e70c29b78eb195e2fdfbd907a3b31aa73336613",
+                "caption": "Let's Encrypt einrichten"
+              }
+            ],
+            "changelog": [
+              {
+                "version": "1.4.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Folgt dem Schalter „Alle Websites schützen“ im Auth Guard",
+                  "Pro Route: wie eingestellt, immer mit Login oder immer offen (Ausnahme)"
+                ]
+              },
+              {
+                "version": "1.3.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Routen „Nur mit Login“: Besucher melden sich erst im Login-Portal des Auth Guard an",
+                  "Optional nur bestimmte Benutzer; die Website bekommt X-Auth-User mitgeschickt"
+                ]
+              },
+              {
+                "version": "1.2.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Beim Weiterleiten sofort sehen, ob der Port frei ist – sonst mit Vorschlag für den nächsten freien",
+                  "Prüft, ob das Ziel antwortet, im Dialog und in der Liste"
+                ]
+              },
+              {
+                "version": "1.1.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Port-Weiterleitung: ein Port des Servers an eine App oder Adresse, TCP, UDP oder beides",
+                  "Panela öffnet den Port dafür auf dem Server (braucht Panela 0.7.0)"
+                ]
+              },
+              {
+                "version": "1.0.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Erste Version: Domains an Panela, Apps oder Adressen weiterleiten",
+                  "HTTPS mit Let's Encrypt (automatisch erneuert), selbst signiert oder eigenes Zertifikat",
+                  "WebSockets, Umleitung auf HTTPS, Protokoll der letzten Anfragen",
+                  "Service „proxy“: Apps richten sich selbst eine Domain ein"
+                ]
+              }
+            ],
+            "containers": {
+              "main": {
+                "ui": {
+                  "port": 3000
+                },
+                "volumes": {
+                  "data": "/data"
+                },
+                "limits": {
+                  "ram": "256M",
+                  "cpu": 1
+                },
+                "image": "ghcr.io/johanneshehl/panela-proxy-main@sha256:70f03c2692f99b99c167ff0d5d1ab8fbc863b6687ea4a6701cb2a6dfb47c12d1"
+              }
+            },
+            "ports": [
+              {
+                "name": "http",
+                "container": "main",
+                "internal": 8080,
+                "default": 80,
+                "protocol": "tcp"
+              },
+              {
+                "name": "https",
+                "container": "main",
+                "internal": 8443,
+                "default": 443,
+                "protocol": "tcp"
+              }
+            ],
+            "permissions": [
+              "apps.read",
+              "events.publish",
+              "proxy.forward",
+              "ports.read",
+              "ports.publish",
+              "auth.verify"
+            ],
+            "uses": [
+              "auth"
+            ],
+            "provides": [
+              "proxy"
+            ]
+          },
+          "sizeBytes": 256060005,
+          "publishedAt": "2026-11-30T22:11:25.654Z"
+        },
         {
           "manifest": {
             "id": "proxy",
