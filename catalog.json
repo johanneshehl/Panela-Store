@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-01T15:38:11.566Z",
+  "generatedAt": "2026-12-01T15:55:44.237Z",
   "apps": [
     {
       "id": "ai",
@@ -59,7 +59,7 @@
                   "ram": "256M",
                   "cpu": 1
                 },
-                "image": "ghcr.io/johanneshehl/panela-ai-main@sha256:b634be5e12dd6d510542790199a0e1a8ff8791b1f553cb5e0e68f141b7e0f897"
+                "image": "ghcr.io/johanneshehl/panela-ai-main@sha256:5bbc44bb344612f5f84550a2c3762f5453efff197c8ec4a8932ac4b389f6ec52"
               },
               "ollama": {
                 "image": "ollama/ollama@sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec",
@@ -78,8 +78,8 @@
               "ai"
             ]
           },
-          "sizeBytes": 8787676201,
-          "publishedAt": "2026-12-01T15:29:21.096Z"
+          "sizeBytes": 3495014727,
+          "publishedAt": "2026-12-01T15:55:08.865Z"
         }
       ]
     },
@@ -146,7 +146,7 @@
                   "ram": "128M",
                   "cpu": 0.5
                 },
-                "image": "ghcr.io/johanneshehl/panela-guard-main@sha256:28a9066988426f7ae5cc60d26f523b34bd0e2231f50cbbf403a63ae93f6ff79c"
+                "image": "ghcr.io/johanneshehl/panela-guard-main@sha256:17a450e7236b70cfa822de63a55aa045af042dcac4715ff3c0d418b560efef21"
               }
             },
             "ports": [
@@ -167,7 +167,7 @@
             ]
           },
           "sizeBytes": 245588784,
-          "publishedAt": "2026-11-30T22:11:19.571Z"
+          "publishedAt": "2026-12-01T15:43:25.468Z"
         },
         {
           "manifest": {
@@ -324,7 +324,7 @@
                   "ram": "128M",
                   "cpu": 0.5
                 },
-                "image": "ghcr.io/johanneshehl/panela-hello-main@sha256:600c5691b0155fb86422640e317889a889026b55c3861655fe7dacfcb012c9a9"
+                "image": "ghcr.io/johanneshehl/panela-hello-main@sha256:723abac5c71000107239e112271c3d463d14278df204cb7c439267455a6fa84c"
               },
               "cache": {
                 "image": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
@@ -363,7 +363,7 @@
             ]
           },
           "sizeBytes": 297110078,
-          "publishedAt": "2026-11-30T22:14:38.285Z"
+          "publishedAt": "2026-12-01T15:41:13.966Z"
         },
         {
           "manifest": {
@@ -585,7 +585,7 @@
                 "volumes": {
                   "data": "/data"
                 },
-                "image": "ghcr.io/johanneshehl/panela-minecraft-main@sha256:f00e1e076ae1feb543153e65c7814ce03e2318f4c59676fa53afd826153c6d11"
+                "image": "ghcr.io/johanneshehl/panela-minecraft-main@sha256:a1adfab72b0c7507361e322749b7521cff3b52401f04892014942bbf80958ec4"
               }
             },
             "permissions": [
@@ -595,7 +595,7 @@
             ]
           },
           "sizeBytes": 832290715,
-          "publishedAt": "2026-12-01T15:17:21.705Z"
+          "publishedAt": "2026-12-01T15:48:42.209Z"
         }
       ]
     },
@@ -691,7 +691,7 @@
                   "ram": "128M",
                   "cpu": 0.5
                 },
-                "image": "ghcr.io/johanneshehl/panela-notify-main@sha256:292cf0b4536c9df4ece1300d585807fae4bf1b1063d3b444c774137a7d2398bd"
+                "image": "ghcr.io/johanneshehl/panela-notify-main@sha256:57ec616bcb815e8edda304fbadf609cb599126222f41b9896505805e8dc10cf1"
               }
             },
             "permissions": [
@@ -707,7 +707,7 @@
             ]
           },
           "sizeBytes": 239200413,
-          "publishedAt": "2026-12-01T15:38:11.564Z"
+          "publishedAt": "2026-12-01T15:41:42.746Z"
         },
         {
           "manifest": {
@@ -1110,7 +1110,7 @@
                   "ram": "256M",
                   "cpu": 1
                 },
-                "image": "ghcr.io/johanneshehl/panela-proxy-main@sha256:70f03c2692f99b99c167ff0d5d1ab8fbc863b6687ea4a6701cb2a6dfb47c12d1"
+                "image": "ghcr.io/johanneshehl/panela-proxy-main@sha256:4eaffaf4b4216cc8a882d1e7a9ee533d40d99c7e0bf58d6524dd2aaf66fd75b1"
               }
             },
             "ports": [
@@ -1145,7 +1145,7 @@
             ]
           },
           "sizeBytes": 256060005,
-          "publishedAt": "2026-11-30T22:11:25.654Z"
+          "publishedAt": "2026-12-01T15:42:39.242Z"
         },
         {
           "manifest": {
@@ -1572,7 +1572,7 @@
                   "ram": "256M",
                   "cpu": 1
                 },
-                "image": "ghcr.io/johanneshehl/panela-shell-main@sha256:7d8a7c80ffe4fb8e38474404dbd118ef02519b7159ceaf9c04a8bf64f93f2fa5"
+                "image": "ghcr.io/johanneshehl/panela-shell-main@sha256:b7593c12b7f92513f658f431b936f96892a59e2fd625970b8adece33eb89c9d9"
               }
             },
             "permissions": [
@@ -1581,7 +1581,7 @@
             ]
           },
           "sizeBytes": 330154102,
-          "publishedAt": "2026-11-30T22:21:09.549Z"
+          "publishedAt": "2026-12-01T15:46:47.063Z"
         }
       ]
     },
@@ -1636,7 +1636,7 @@
                   "ram": "256M",
                   "cpu": 1
                 },
-                "image": "ghcr.io/johanneshehl/panela-storage-main@sha256:49e8cbd1ae685d60f330d4d1b8d5d818768f751d43048d164b960412cb05c5ee"
+                "image": "ghcr.io/johanneshehl/panela-storage-main@sha256:c17e68b988ebf061be84f8c50ef78e499176f940dc74f2bfe60152c09328abd0"
               }
             },
             "ports": [
@@ -1654,9 +1654,51 @@
             ]
           },
           "sizeBytes": 317463749,
-          "publishedAt": "2026-11-30T21:56:58.791Z"
+          "publishedAt": "2026-12-01T15:43:55.607Z"
         }
       ]
     }
-  ]
+  ],
+  "panela": {
+    "version": "0.11.0",
+    "image": "ghcr.io/johanneshehl/panela@sha256:08baac20771c8b225c88632d582f79b3756177e3442efd3fd40d3be190e2e112",
+    "publishedAt": "2026-12-01T15:55:44.236Z",
+    "changelog": [
+      {
+        "version": "0.11.0",
+        "date": "2026-12-01",
+        "changes": [
+          "Panela aktualisiert sich selbst aus den Einstellungen heraus – mit Rückfall auf die alte Version",
+          "Entwicklermodus: eigene Apps ohne Signatur aus einem app.json installieren",
+          "Images für amd64 und arm64 (z. B. Raspberry Pi)",
+          "Container bekommen 30 s zum sauberen Beenden, Apps dürfen 5 Minuten ohne Daten antworten"
+        ]
+      },
+      {
+        "version": "0.10.0",
+        "date": "2026-12-01",
+        "changes": [
+          "Glocke mit Mitteilungen und Suche (Strg+K) in der Kopfzeile",
+          "Automatische App-Updates im Zeitfenster",
+          "Neue Seite „Einstellungen“"
+        ]
+      },
+      {
+        "version": "0.9.0",
+        "date": "2026-11-30",
+        "changes": [
+          "Berechtigung „Vollzugriff auf den Server“ für die App „Shell“",
+          "Gefährliche Berechtigungen werden rot markiert"
+        ]
+      },
+      {
+        "version": "0.8.0",
+        "date": "2026-11-30",
+        "changes": [
+          "Weitere Benutzer, Rollen und Zwei-Faktor-Anmeldung mit dem Auth Guard",
+          "Storage-App, verständliche Port-Fehler"
+        ]
+      }
+    ]
+  }
 }
