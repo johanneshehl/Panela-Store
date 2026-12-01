@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-30T22:21:09.550Z",
+  "generatedAt": "2026-12-01T15:17:21.707Z",
   "apps": [
     {
       "id": "guard",
@@ -459,6 +459,62 @@
           },
           "sizeBytes": 297109483,
           "publishedAt": "2026-11-30T16:15:26.801Z"
+        }
+      ]
+    },
+    {
+      "id": "minecraft",
+      "versions": [
+        {
+          "manifest": {
+            "id": "minecraft",
+            "name": "Minecraft",
+            "version": "1.0.0",
+            "tagline": "Eigene Minecraft-Server – Vanilla oder Paper mit Plugins",
+            "description": "Mit der Minecraft-App hostest du eigene Minecraft-Server (Java Edition) auf deinem Server – so viele, wie dein Arbeitsspeicher hergibt.\n\nDu wählst Version und Art (Paper mit Plugins oder das Original von Mojang), Panela lädt alles herunter, öffnet den Port und startet den Server. In der Konsole siehst du live, was passiert, und schickst Befehle. Spieler verwaltest du per Klick: Whitelist, Ops, Rauswerfen, Bannen.\n\nDie Welt sicherst du mit Backups und stellst sie bei Bedarf wieder her. Stürzt ein Server ab, startet er von selbst neu, und Notify sagt dir Bescheid.",
+            "author": "Panela",
+            "panela": {
+              "min": "0.9.0"
+            },
+            "icon": "cube",
+            "color": "teal",
+            "screenshots": [
+              {
+                "file": "screenshots/minecraft/1.0.0/konsole.jpg",
+                "sha256": "25c9cd9d0a9cc8b8d611bf6ab92c812a656f9a6b1758b17cd4786855c7720dbf",
+                "caption": "Server mit Live-Konsole"
+              }
+            ],
+            "changelog": [
+              {
+                "version": "1.0.0",
+                "date": "2026-12-01",
+                "changes": [
+                  "Erste Version: Server anlegen mit Paper oder Vanilla (ab 1.18, auch 26.x)",
+                  "Live-Konsole, Spieler verwalten, Einstellungen, Backups, Plugins hochladen",
+                  "Port wird automatisch geöffnet, Neustart nach Absturz, Meldungen an Notify"
+                ]
+              }
+            ],
+            "containers": {
+              "main": {
+                "ui": {
+                  "port": 3000
+                },
+                "volumes": {
+                  "data": "/data"
+                },
+                "image": "ghcr.io/johanneshehl/panela-minecraft-main@sha256:f00e1e076ae1feb543153e65c7814ce03e2318f4c59676fa53afd826153c6d11"
+              }
+            },
+            "permissions": [
+              "ports.read",
+              "ports.publish",
+              "events.publish"
+            ]
+          },
+          "sizeBytes": 832290715,
+          "publishedAt": "2026-12-01T15:17:21.705Z"
         }
       ]
     },
