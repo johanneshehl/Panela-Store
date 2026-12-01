@@ -1,7 +1,88 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-01T15:17:21.707Z",
+  "generatedAt": "2026-12-01T15:29:21.122Z",
   "apps": [
+    {
+      "id": "ai",
+      "versions": [
+        {
+          "manifest": {
+            "id": "ai",
+            "name": "Lokale AI",
+            "version": "1.0.0",
+            "tagline": "KI-Modelle auf deinem eigenen Server – mit Chat und für andere Apps",
+            "description": "Mit der Lokalen AI laufen KI-Sprachmodelle direkt auf deinem Server. Keine Cloud, kein Abo – deine Fragen und Antworten verlassen den Server nicht.\n\nDu wählst Modelle aus einer Liste (Qwen, Llama, Gemma, Mistral, DeepSeek …) und lädst sie mit einem Klick herunter. Im Chat unterhältst du dich mit ihnen; die Antwort erscheint Wort für Wort, Unterhaltungen werden gespeichert.\n\nAndere Apps können die KI über den Service „ai“ nutzen, zum Beispiel um Texte zusammenzufassen.\n\nHinweis: Ohne Grafikkarte rechnet der Prozessor – kleine Modelle (1–4 B) sind dann am angenehmsten. Ein Modell braucht ungefähr so viel freien Arbeitsspeicher wie seine Größe plus 1 GB. Die KI-Laufzeit (Ollama) braucht ca. 8 GB Speicherplatz, jedes Modell zusätzlich seine Größe.",
+            "author": "Panela",
+            "panela": {
+              "min": "0.9.0"
+            },
+            "icon": "sparkles",
+            "color": "teal",
+            "screenshots": [
+              {
+                "file": "screenshots/ai/1.0.0/chat.jpg",
+                "sha256": "86ba27255e8ef54eabc8b7c69d09f7ff05464dc91c0d9021636fbe43f6518279",
+                "caption": "Chat mit einem lokalen Modell"
+              },
+              {
+                "file": "screenshots/ai/1.0.0/modelle.jpg",
+                "sha256": "6500dcb8f89d774ada9988551db8b14faf96782a0a39c6c6f308286e10fdafc0",
+                "caption": "Modelle laden und verwalten"
+              }
+            ],
+            "changelog": [
+              {
+                "version": "1.0.0",
+                "date": "2026-12-01",
+                "changes": [
+                  "Erste Version: Modelle laden und löschen (Ollama), Chat mit Live-Antworten",
+                  "Gespeicherte Unterhaltungen pro Benutzer, eigener System-Prompt",
+                  "Service „ai“ (chat, models) für andere Apps"
+                ]
+              }
+            ],
+            "containers": {
+              "main": {
+                "ui": {
+                  "port": 3000
+                },
+                "env": {
+                  "OLLAMA_URL": "http://ollama:11434"
+                },
+                "dependsOn": [
+                  "ollama"
+                ],
+                "volumes": {
+                  "data": "/data"
+                },
+                "limits": {
+                  "ram": "256M",
+                  "cpu": 1
+                },
+                "image": "ghcr.io/johanneshehl/panela-ai-main@sha256:b634be5e12dd6d510542790199a0e1a8ff8791b1f553cb5e0e68f141b7e0f897"
+              },
+              "ollama": {
+                "image": "ollama/ollama@sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec",
+                "env": {
+                  "OLLAMA_KEEP_ALIVE": "10m"
+                },
+                "volumes": {
+                  "models": "/root/.ollama"
+                }
+              }
+            },
+            "permissions": [
+              "events.publish"
+            ],
+            "provides": [
+              "ai"
+            ]
+          },
+          "sizeBytes": 8787676201,
+          "publishedAt": "2026-12-01T15:29:21.096Z"
+        }
+      ]
+    },
     {
       "id": "guard",
       "versions": [
