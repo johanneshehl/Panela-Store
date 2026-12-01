@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-01T15:55:44.237Z",
+  "generatedAt": "2026-12-01T16:27:00.838Z",
   "apps": [
     {
       "id": "ai",
@@ -540,6 +540,90 @@
           },
           "sizeBytes": 297109483,
           "publishedAt": "2026-11-30T16:15:26.801Z"
+        }
+      ]
+    },
+    {
+      "id": "mail",
+      "versions": [
+        {
+          "manifest": {
+            "id": "mail",
+            "name": "Mail",
+            "version": "1.0.0",
+            "tagline": "Eigener Mailserver – empfangen, senden, per API wie Resend und live per WebSocket",
+            "description": "Mit Mail betreibst du deinen eigenen Mailserver auf deinem Server – für deine eigenen Domains.\n\nEmpfangen: Andere Mailserver liefern direkt bei dir ein (Port 25). Neue Mails erscheinen sofort im Posteingang, ohne Neuladen. Jede Mail landet in einer Datenbank – mit Volltextsuche, Anhängen und dem Original.\n\nSenden: Schreib Mails in der Oberfläche, aus Mailprogrammen (Port 587) oder aus deinen eigenen Programmen über eine API wie bei Resend: POST /emails mit einem API-Schlüssel. Jede Mail wird mit DKIM signiert, damit sie nicht im Spam landet. Sperrt dein Internetanbieter Port 25, verschickst du über ein Relay.\n\nLive: Über einen WebSocket und Webhooks erfährst du sofort, wenn eine Mail ankommt, zugestellt wurde oder abgelehnt wurde.\n\nDie App zeigt dir die DNS-Einträge (MX, SPF, DKIM, DMARC), die du bei deinem Domain-Anbieter setzen musst, und prüft sie mit einem Klick. Andere Apps können über den Service „mail“ Mails verschicken.",
+            "author": "Panela",
+            "panela": {
+              "min": "0.12.0"
+            },
+            "icon": "mail",
+            "logo": {
+              "file": "logos/mail/1.0.0/logo.svg",
+              "sha256": "9b19fde6f02da0006f63ba7e13f96fcfb8ec83550d1e845fac8c54b060f1dcc2"
+            },
+            "color": "teal",
+            "changelog": [
+              {
+                "version": "1.0.0",
+                "date": "2026-12-01",
+                "changes": [
+                  "Erste Version: eigener SMTP-Server für Empfang (25) und Versand (587, mit Login)",
+                  "Posteingang mit Suche, Antworten, Weiterleiten, Anhängen und Papierkorb",
+                  "API wie Resend (POST /emails, GET /emails/:id …), WebSocket und Webhooks",
+                  "DKIM-Signatur, DNS-Prüfung (MX, SPF, DKIM, DMARC), Versand über Relay",
+                  "Alle Mails in einer SQLite-Datenbank mit Volltextsuche",
+                  "Service „mail“ für andere Apps"
+                ]
+              }
+            ],
+            "containers": {
+              "main": {
+                "ui": {
+                  "port": 3000
+                },
+                "volumes": {
+                  "data": "/data"
+                },
+                "limits": {
+                  "ram": "256M",
+                  "cpu": 1
+                },
+                "image": "ghcr.io/johanneshehl/panela-mail-main@sha256:492d4f0d819eb557b5fcd1ca1f2b5565ea6d50607f581bd02653362bbeeaf6db"
+              }
+            },
+            "ports": [
+              {
+                "name": "smtp",
+                "container": "main",
+                "internal": 2525,
+                "default": 25,
+                "protocol": "tcp"
+              },
+              {
+                "name": "submission",
+                "container": "main",
+                "internal": 2587,
+                "default": 587,
+                "protocol": "tcp"
+              },
+              {
+                "name": "api",
+                "container": "main",
+                "internal": 8025,
+                "default": 8025,
+                "protocol": "tcp"
+              }
+            ],
+            "permissions": [
+              "events.publish"
+            ],
+            "provides": [
+              "mail"
+            ]
+          },
+          "sizeBytes": 64809820,
+          "publishedAt": "2026-12-01T16:26:39.319Z"
         }
       ]
     },
@@ -1660,10 +1744,19 @@
     }
   ],
   "panela": {
-    "version": "0.11.0",
-    "image": "ghcr.io/johanneshehl/panela@sha256:08baac20771c8b225c88632d582f79b3756177e3442efd3fd40d3be190e2e112",
-    "publishedAt": "2026-12-01T15:55:44.236Z",
+    "version": "0.12.0",
+    "image": "ghcr.io/johanneshehl/panela@sha256:01d21d9043b29ca60e4eac29d08d39db0c1007cd3feb9cbec15058d1bf4a6b55",
+    "publishedAt": "2026-12-01T16:27:00.835Z",
     "changelog": [
+      {
+        "version": "0.12.0",
+        "date": "2026-12-01",
+        "changes": [
+          "Apps können ein eigenes Icon mitbringen (SVG/PNG, geprüft und signiert)",
+          "Installieren und Aktualisieren direkt auf jeder Kachel im Store",
+          "Neuer Service „mail“ für den Mail-Versand anderer Apps"
+        ]
+      },
       {
         "version": "0.11.0",
         "date": "2026-12-01",

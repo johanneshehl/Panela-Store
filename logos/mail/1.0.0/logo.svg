@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34E0C8"/>
+      <stop offset="0.5" stop-color="#119C8C"/>
+      <stop offset="1" stop-color="#0A4655"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="0.2" cy="0.05" r="0.85">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DDF5F1"/>
+    </linearGradient>
+    <linearGradient id="flap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9FAF7"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="dot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FDA4AF"/>
+      <stop offset="1" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect width="128" height="128" rx="28" fill="url(#shine)"/>
+  <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="27.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/>
+
+  <!-- Schatten -->
+  <rect x="22" y="45" width="84" height="58" rx="11" fill="#04313B" opacity="0.35"/>
+  <!-- Umschlag -->
+  <rect x="22" y="39" width="84" height="58" rx="11" fill="url(#paper)"/>
+  <path d="M27 93 L57 68 Q64 62.5 71 68 L101 93" fill="none" stroke="#B7E6DF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Klappe -->
+  <path d="M30 39 H98 Q106 39 101.5 45.5 L71.5 72 Q64 78 56.5 72 L26.5 45.5 Q22 39 30 39 Z" fill="url(#flap)"/>
+  <path d="M27 44 L57 70 Q64 76 71 70 L101 44" fill="none" stroke="#9FDCD3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+
+  <!-- Neue Mail -->
+  <circle cx="100" cy="37" r="14" fill="#0E7F78"/>
+  <circle cx="100" cy="37" r="10.5" fill="url(#dot)"/>
+  <circle cx="96.5" cy="33.5" r="3" fill="#FFFFFF" opacity="0.45"/>
+</svg>
