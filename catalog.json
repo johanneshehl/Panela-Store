@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-02T16:52:07.715Z",
+  "generatedAt": "2026-12-02T17:37:09.191Z",
   "apps": [
     {
       "id": "ai",
@@ -86,6 +86,96 @@
     {
       "id": "guard",
       "versions": [
+        {
+          "manifest": {
+            "id": "guard",
+            "name": "Auth Guard",
+            "version": "1.1.1",
+            "tagline": "Weitere Benutzer, Zwei-Faktor-Anmeldung und Login-Schutz für Websites",
+            "description": "Mit dem Auth Guard bist du nicht mehr allein in Panela: Lege weitere Benutzer an – als Admin mit allen Rechten oder als Benutzer, der nur die Apps sieht, die du ihm freigibst.\n\nAlle Konten lassen sich mit Zwei-Faktor-Anmeldung schützen, auch dein Admin aus der Einrichtung: Zum Passwort kommt ein Code aus einer Authenticator-App wie Aegis oder Google Authenticator. Für den Notfall gibt es Wiederherstellungscodes.\n\nDazu bringt der Auth Guard ein Login-Portal mit. In der App „Domains“ stellst du eine Website auf „Nur mit Login“ – dann kommen nur noch angemeldete Benutzer hinein, für alle Websites unter deiner Domain mit einer einzigen Anmeldung.",
+            "author": "Panela",
+            "panela": {
+              "min": "0.8.0"
+            },
+            "icon": "shield",
+            "color": "teal",
+            "screenshots": [
+              {
+                "file": "screenshots/guard/1.1.1/benutzer.jpg",
+                "sha256": "55c07ff39697130bf0e1f3b3d64b4bc8ad8d0b9abb91e560fb511f94dedae1af",
+                "caption": "Benutzer mit Rollen, Apps und Zwei-Faktor"
+              },
+              {
+                "file": "screenshots/guard/1.1.1/konto.jpg",
+                "sha256": "d27bb3930d95a8569c5db6c1e3f5a635ec293426efec68596326077da1a50079",
+                "caption": "Zwei-Faktor fürs eigene Konto"
+              },
+              {
+                "file": "screenshots/guard/1.1.1/login.jpg",
+                "sha256": "417e145824dd4f44a5da26f2cf604c36bf1cc2c00e7c61a35890d58ef7d9b89e",
+                "caption": "Panela-Login mit Code"
+              }
+            ],
+            "changelog": [
+              {
+                "version": "1.1.1",
+                "date": "2026-12-02",
+                "changes": [
+                  "Texte an die App „Domains“ (früher Reverse Proxy) angepasst"
+                ]
+              },
+              {
+                "version": "1.1.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Schalter „Alle Websites schützen“: jede Route im Reverse Proxy verlangt einen Login"
+                ]
+              },
+              {
+                "version": "1.0.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Erste Version: weitere Benutzer mit Rollen (Admin / Benutzer mit freigegebenen Apps)",
+                  "Zwei-Faktor-Anmeldung (TOTP) mit QR-Code und Wiederherstellungscodes",
+                  "Login-Portal: Websites hinter dem Reverse Proxy nur für angemeldete Benutzer"
+                ]
+              }
+            ],
+            "containers": {
+              "main": {
+                "ui": {
+                  "port": 3000
+                },
+                "volumes": {
+                  "data": "/data"
+                },
+                "limits": {
+                  "ram": "128M",
+                  "cpu": 0.5
+                },
+                "image": "ghcr.io/johanneshehl/panela-guard-main@sha256:fa8c420ef6ceed751d2098be00c5a1abdb01527757b01d772872b21f9a0fb99d"
+              }
+            },
+            "ports": [
+              {
+                "name": "portal",
+                "container": "main",
+                "internal": 9090,
+                "default": 9091,
+                "protocol": "tcp"
+              }
+            ],
+            "permissions": [
+              "apps.read",
+              "events.publish"
+            ],
+            "provides": [
+              "auth"
+            ]
+          },
+          "sizeBytes": 62307174,
+          "publishedAt": "2026-12-02T17:36:53.552Z"
+        },
         {
           "manifest": {
             "id": "guard",
@@ -1262,6 +1352,133 @@
         {
           "manifest": {
             "id": "proxy",
+            "name": "Domains",
+            "version": "2.0.0",
+            "tagline": "Domains, HTTPS, DNS, DynDNS und Cloudflare Tunnel – für Panela und alle Apps",
+            "description": "Domains bringt deine Apps ins Internet: panel.beispiel.de an Panela, api.beispiel.de an ein Supabase-Projekt, home.beispiel.de an ein Gerät in deinem Netz. HTTPS-Zertifikate kommen automatisch von Let's Encrypt.\n\nDomains prüft, ob deine DNS-Einträge stimmen: Zeigt die Domain auf diesen Server, liegt sie in deinem Cloudflare-Konto, kommt eine Anfrage wirklich hier an? Mit einem Cloudflare-API-Token setzt Domains die Einträge selbst – ein Klick statt Handarbeit beim Domain-Anbieter.\n\nÄndert sich deine IP (z. B. zu Hause), zieht DynDNS die Einträge automatisch nach – direkt über die Cloudflare-API, über einen Cloudflare Worker (Domains erzeugt den Code für dich, dein Token bleibt bei Cloudflare) oder über Update-Adressen wie DuckDNS. Für Spiele-Server legt Domains SRV-Einträge an: mc.beispiel.de führt zum richtigen Port, auch wenn er sich ändert.\n\nNoch einfacher geht es mit Cloudflare Tunnel: keine Portfreigabe im Router, keine feste IP, funktioniert auch hinter CGNAT. Domains richtet den Tunnel auf Wunsch komplett selbst ein.\n\nDazu Port-Weiterleitungen (TCP/UDP), Login-Schutz mit dem Auth Guard, WebSockets und ein Protokoll aller Anfragen. Andere Apps nutzen Domains über den Service „proxy“ – der Supabase Launcher zeigt z. B. die Domains seiner Projekte an.",
+            "author": "Panela",
+            "panela": {
+              "min": "0.16.0"
+            },
+            "icon": "globe",
+            "color": "blue",
+            "changelog": [
+              {
+                "version": "2.0.0",
+                "date": "2026-12-02",
+                "changes": [
+                  "Aus „Reverse Proxy“ wird „Domains“ – neue Oberfläche mit Übersicht, Domains, DNS, DynDNS, Tunnel und Zertifikaten",
+                  "DNS-Prüfung: zeigt die Domain auf diesen Server, liegt sie in deinem Cloudflare-Konto, kommt eine Anfrage hier an?",
+                  "Cloudflare-API: DNS-Einträge per Klick setzen, beim Anlegen einer Domain automatisch",
+                  "DynDNS: IP automatisch aktualisieren – über die Cloudflare-API, einen Cloudflare Worker (Code wird erzeugt) oder Update-URLs (DuckDNS & Co.)",
+                  "SRV-Einträge für Spiele-Server: der Port kommt aus Panela und zieht bei Änderungen nach",
+                  "Cloudflare Tunnel: ohne Portfreigabe und ohne feste IP – auf Wunsch vollautomatisch eingerichtet",
+                  "Ports von Stacks (z. B. Supabase-Projekten) als Ziel; Service-Aktion „routes-for“ für andere Apps"
+                ]
+              },
+              {
+                "version": "1.4.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Folgt dem Schalter „Alle Websites schützen“ im Auth Guard",
+                  "Pro Route: wie eingestellt, immer mit Login oder immer offen (Ausnahme)"
+                ]
+              },
+              {
+                "version": "1.3.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Routen „Nur mit Login“: Besucher melden sich erst im Login-Portal des Auth Guard an",
+                  "Optional nur bestimmte Benutzer; die Website bekommt X-Auth-User mitgeschickt"
+                ]
+              },
+              {
+                "version": "1.2.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Beim Weiterleiten sofort sehen, ob der Port frei ist – sonst mit Vorschlag für den nächsten freien",
+                  "Prüft, ob das Ziel antwortet, im Dialog und in der Liste"
+                ]
+              },
+              {
+                "version": "1.1.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Port-Weiterleitung: ein Port des Servers an eine App oder Adresse, TCP, UDP oder beides",
+                  "Panela öffnet den Port dafür auf dem Server (braucht Panela 0.7.0)"
+                ]
+              },
+              {
+                "version": "1.0.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Erste Version: Domains an Panela, Apps oder Adressen weiterleiten",
+                  "HTTPS mit Let's Encrypt (automatisch erneuert), selbst signiert oder eigenes Zertifikat",
+                  "WebSockets, Umleitung auf HTTPS, Protokoll der letzten Anfragen",
+                  "Service „proxy“: Apps richten sich selbst eine Domain ein"
+                ]
+              }
+            ],
+            "containers": {
+              "main": {
+                "ui": {
+                  "port": 3000
+                },
+                "volumes": {
+                  "data": "/data"
+                },
+                "limits": {
+                  "ram": "256M",
+                  "cpu": 1
+                },
+                "image": "ghcr.io/johanneshehl/panela-proxy-main@sha256:a8de29fc7c4c03534989e7a78b3fe80bee82c51d26f43497f4b1c2d5b476ba26"
+              }
+            },
+            "ports": [
+              {
+                "name": "http",
+                "container": "main",
+                "internal": 8080,
+                "default": 80,
+                "protocol": "tcp"
+              },
+              {
+                "name": "https",
+                "container": "main",
+                "internal": 8443,
+                "default": 443,
+                "protocol": "tcp"
+              }
+            ],
+            "permissions": [
+              "apps.read",
+              "events.publish",
+              "proxy.forward",
+              "ports.read",
+              "ports.publish",
+              "auth.verify",
+              "stacks.manage"
+            ],
+            "uses": [
+              "auth"
+            ],
+            "provides": [
+              "proxy"
+            ],
+            "logo": {
+              "file": "logos/proxy/2.0.0/logo.svg",
+              "sha256": "46e5f594cff92dadab92d7499c2ff120d0d0c0824eb7175772daf5787e9e6e75"
+            },
+            "stackImages": {
+              "cloudflared": "cloudflare/cloudflared@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6"
+            }
+          },
+          "sizeBytes": 63682391,
+          "publishedAt": "2026-12-02T17:35:12.177Z"
+        },
+        {
+          "manifest": {
+            "id": "proxy",
             "name": "Reverse Proxy",
             "version": "1.4.0",
             "tagline": "Domains und Ports an Panela und Apps weiterleiten – mit HTTPS",
@@ -1895,6 +2112,83 @@
           "manifest": {
             "id": "supabase",
             "name": "Supabase Launcher",
+            "version": "1.1.0",
+            "tagline": "Beliebig viele eigene Supabase-Projekte – Datenbank, Auth, Realtime, Storage, Functions",
+            "description": "Supabase selbst gehostet hat normalerweise genau ein Projekt. Mit dem Supabase Launcher legst du auf deinem Server so viele Projekte an, wie du willst – jedes mit eigener Postgres-Datenbank, eigenen Schlüsseln und allen Diensten.\n\nJedes Projekt enthält alles aus dem offiziellen Self-Hosting-Setup: Postgres 17 mit allen Erweiterungen, Auth (E-Mail, Magic Link, Telefon, anonyme Benutzer, OAuth mit Google, GitHub, Apple, Microsoft und 15 weiteren Anbietern, Zwei-Faktor mit Authenticator-App, Telefon und Passkeys), REST- und GraphQL-API, Realtime über WebSockets (Broadcast, Presence, Postgres Changes), Storage mit Bild-Transformationen und S3-Protokoll, Edge Functions (Deno), den Connection Pooler und Supabase Studio.\n\nDie Übersicht sieht aus wie der Projekt-Launcher von Supabase. Pro Projekt stellst du Anmelde-Anbieter, Redirect-URLs, SMTP, SMS, Zwei-Faktor, API und Datenbank-Zugang ein – Dinge, die man bei selbst gehostetem Supabase sonst in Konfigurationsdateien schreiben muss. Mit der App „Domains“ bekommt jedes Projekt eine eigene Domain mit HTTPS – der Launcher zeigt sie an und übernimmt sie mit einem Klick als Adresse.\n\nPro Projekt braucht es etwa 2–3 GB Arbeitsspeicher. Beim ersten Projekt werden die Images geladen (ca. 3 GB).\n\nSupabase ist eine Marke der Supabase Inc. – der Launcher ist kein offizielles Supabase-Produkt und nutzt die offenen Images aus dem Self-Hosting-Setup.",
+            "author": "Panela",
+            "panela": {
+              "min": "0.15.0"
+            },
+            "icon": "database",
+            "logo": {
+              "file": "logos/supabase/1.1.0/logo.svg",
+              "sha256": "a54db14404d9fe996a81cbd50dc7c04dca7253fc7ce477acc8b8a637d6dff282"
+            },
+            "color": "green",
+            "changelog": [
+              {
+                "version": "1.1.0",
+                "date": "2026-12-02",
+                "changes": [
+                  "Domains werden jetzt komplett in der App „Domains“ eingerichtet – mit DNS-Prüfung, DynDNS und Cloudflare Tunnel",
+                  "Neuer Bereich „Domains“ pro Projekt: Status, Domain als öffentliche Adresse übernehmen, direkt in Domains springen",
+                  "Edge Functions: Import-Map (deno.jsonc) aus dem offiziellen Setup ergänzt"
+                ]
+              },
+              {
+                "version": "1.0.0",
+                "date": "2026-12-02",
+                "changes": [
+                  "Erste Version: beliebig viele Supabase-Projekte, jedes mit allen Diensten und Studio",
+                  "Übersicht und Projektansicht im Stil des Supabase-Dashboards",
+                  "Auth einstellen: OAuth-Anbieter (Google, GitHub, Apple, …), URLs, SMTP, SMS, Zwei-Faktor",
+                  "Neue API-Schlüssel (sb_publishable/sb_secret) und Legacy-JWTs, Connect-Snippets",
+                  "Eigene Domain mit HTTPS über den Reverse Proxy, Datenbank-Zugang über den Pooler",
+                  "Pausieren, Fortsetzen, Logs je Dienst"
+                ]
+              }
+            ],
+            "containers": {
+              "main": {
+                "ui": {
+                  "port": 3000
+                },
+                "volumes": {
+                  "data": "/data"
+                },
+                "image": "ghcr.io/johanneshehl/panela-supabase-main@sha256:a00baaaf1b2eb9e599834ed641046c8df0d16a128b1a4aae37ea9788280437dd"
+              }
+            },
+            "stackImages": {
+              "db": "ghcr.io/johanneshehl/panela-supabase-stack-db@sha256:d76d289ae55d12eea579cd0d790c50efa006300d23a317dd5370c0cd6867552a",
+              "gateway": "ghcr.io/johanneshehl/panela-supabase-stack-gateway@sha256:c981866e66e55f55c9393a4d9581dd1bd5f28ad1837449b0a22b6c8e6957eea6",
+              "functions": "ghcr.io/johanneshehl/panela-supabase-stack-functions@sha256:edd577b4c48175e159d37ec3a77ab8e949d783f1fea116f34f6cb9b2b2f32454",
+              "pooler": "ghcr.io/johanneshehl/panela-supabase-stack-pooler@sha256:db4431e25cc332812f3d8fc50ba0bd7414cd8d9483f262dc5ccde0da4a8843a1",
+              "studio": "supabase/studio@sha256:4f8a96d736c1bfb5a5459c4027961b40ea5d58c8326cf7ccdd161a8f9a818925",
+              "auth": "supabase/gotrue@sha256:85c8323c05854ba911a8b2968c513e7e1b4cf7ebf75a30124ae923e7127cf01f",
+              "rest": "postgrest/postgrest@sha256:c7cd7e265a85b05248abf53f4473fcec7e327c282d0bd0cf60f1551996d09fcf",
+              "realtime": "supabase/realtime@sha256:d7592d8b5dc9dff915ffe4494b32b55cd3e3453f8a60a36ca24e0a97d46b600d",
+              "storage": "supabase/storage-api@sha256:4d72e2a446855a8c5e9c91b5772b39a28e9f492ef032bb30f2bb9e9749efca6f",
+              "imgproxy": "ghcr.io/imgproxy/imgproxy@sha256:cad8bfc8031d75efaeab622454f62a3e10dd1fe3a21056d40ab67aed812388cb",
+              "meta": "supabase/postgres-meta@sha256:fb86956e979d155e44db9ab3a410177de84030472f71ef9119969c2cd50cc025"
+            },
+            "permissions": [
+              "stacks.manage",
+              "ports.read",
+              "events.publish",
+              "proxy.manage"
+            ],
+            "uses": [
+              "proxy"
+            ]
+          },
+          "sizeBytes": 61412437,
+          "publishedAt": "2026-12-02T17:36:40.520Z"
+        },
+        {
+          "manifest": {
+            "id": "supabase",
+            "name": "Supabase Launcher",
             "version": "1.0.0",
             "tagline": "Beliebig viele eigene Supabase-Projekte – Datenbank, Auth, Realtime, Storage, Functions",
             "description": "Supabase selbst gehostet hat normalerweise genau ein Projekt. Mit dem Supabase Launcher legst du auf deinem Server so viele Projekte an, wie du willst – jedes mit eigener Postgres-Datenbank, eigenen Schlüsseln und allen Diensten.\n\nJedes Projekt enthält alles aus dem offiziellen Self-Hosting-Setup: Postgres 17 mit allen Erweiterungen, Auth (E-Mail, Magic Link, Telefon, anonyme Benutzer, OAuth mit Google, GitHub, Apple, Microsoft und 15 weiteren Anbietern, Zwei-Faktor mit Authenticator-App, Telefon und Passkeys), REST- und GraphQL-API, Realtime über WebSockets (Broadcast, Presence, Postgres Changes), Storage mit Bild-Transformationen und S3-Protokoll, Edge Functions (Deno), den Connection Pooler und Supabase Studio.\n\nDie Übersicht sieht aus wie der Projekt-Launcher von Supabase. Pro Projekt stellst du Anmelde-Anbieter, Redirect-URLs, SMTP, SMS, Zwei-Faktor, API und Datenbank-Zugang ein – Dinge, die man bei selbst gehostetem Supabase sonst in Konfigurationsdateien schreiben muss. Mit dem Reverse Proxy bekommt jedes Projekt eine eigene Domain mit HTTPS.\n\nPro Projekt braucht es etwa 2–3 GB Arbeitsspeicher. Beim ersten Projekt werden die Images geladen (ca. 3 GB).\n\nSupabase ist eine Marke der Supabase Inc. – der Launcher ist kein offizielles Supabase-Produkt und nutzt die offenen Images aus dem Self-Hosting-Setup.",
@@ -1963,10 +2257,19 @@
     }
   ],
   "panela": {
-    "version": "0.15.0",
-    "image": "ghcr.io/johanneshehl/panela@sha256:82bf9b56856e072c77369786660b413613e9a4a8c365184a6935ff09f87a8c5a",
-    "publishedAt": "2026-12-02T16:52:07.714Z",
+    "version": "0.16.0",
+    "image": "ghcr.io/johanneshehl/panela@sha256:2c864293aa3a9ca65eeac4c72e1cbffe04dac1629478b1b2054ffc2731f34f67",
+    "publishedAt": "2026-12-02T17:37:09.190Z",
     "changelog": [
+      {
+        "version": "0.16.0",
+        "date": "2026-12-02",
+        "changes": [
+          "Apps können direkt auf eine Unterseite einer anderen App springen (z. B. Supabase Launcher → Domains)",
+          "Im Netzwerk eines Stacks heißt der Haupt-Container der App „app“ (z. B. als Ziel für den Cloudflare Tunnel)",
+          "App-API: GET /api/v1/apps liefert auch nachträglich geöffnete Ports (extraPorts)"
+        ]
+      },
       {
         "version": "0.15.0",
         "date": "2026-12-02",
