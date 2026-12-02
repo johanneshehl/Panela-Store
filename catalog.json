@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-01T16:27:00.838Z",
+  "generatedAt": "2026-12-02T13:37:27.792Z",
   "apps": [
     {
       "id": "ai",
@@ -1744,10 +1744,20 @@
     }
   ],
   "panela": {
-    "version": "0.12.0",
-    "image": "ghcr.io/johanneshehl/panela@sha256:01d21d9043b29ca60e4eac29d08d39db0c1007cd3feb9cbec15058d1bf4a6b55",
-    "publishedAt": "2026-12-01T16:27:00.835Z",
+    "version": "0.13.0",
+    "image": "ghcr.io/johanneshehl/panela@sha256:318d398ffacd5fe368324b9811f840fa148ff25e650f5e5a357dd028a1101415",
+    "publishedAt": "2026-12-02T13:37:27.790Z",
     "changelog": [
+      {
+        "version": "0.13.0",
+        "date": "2026-12-02",
+        "changes": [
+          "Neue Panela-Version? Die Glocke meldet sie mit allen neuen Funktionen – ein Klick führt zum Update",
+          "Nach jedem Update zeigt die Glocke „Neu in Panela …“ mit den Neuerungen",
+          "Panela kann sich automatisch im Zeitfenster der App-Updates aktualisieren",
+          "Knopf „Nach Updates suchen“ in den Einstellungen"
+        ]
+      },
       {
         "version": "0.12.0",
         "date": "2026-12-01",
