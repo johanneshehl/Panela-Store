@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-02T14:11:43.032Z",
+  "generatedAt": "2026-12-02T16:52:07.715Z",
   "apps": [
     {
       "id": "ai",
@@ -630,6 +630,84 @@
     {
       "id": "minecraft",
       "versions": [
+        {
+          "manifest": {
+            "id": "minecraft",
+            "name": "Game Server",
+            "version": "2.1.0",
+            "tagline": "Spiele-Server hosten – Minecraft, ARK, Valheim, Rust, Terraria, TF2 und mehr, mit Eggs",
+            "description": "Mit Game Server hostest du eigene Spiele-Server auf deinem Server – so viele, wie Arbeitsspeicher und Platz hergeben.\n\nDu wählst ein Spiel aus den Eggs (Vorlagen): Minecraft (Paper, Vanilla, Fabric, Velocity-Proxy), Steam-Spiele wie ARK: Survival Evolved, Valheim, Rust, Palworld, Satisfactory, Project Zomboid, Counter-Strike 2, Counter-Strike: Source, Team Fortress 2, Left 4 Dead 2, Garry's Mod, Unturned, Barotrauma, Arma Reforger, 7 Days to Die – oder Terraria, Factorio und Mindustry. Panela lädt den Server herunter (Steam-Spiele über SteamCMD), öffnet die Ports und startet ihn.\n\nIn der Konsole siehst du live, was passiert, und schickst Befehle – bei ARK und Rust über RCON. Im Dateimanager bearbeitest du Einstellungsdateien direkt im Browser. Backups sichern den Spielstand, ein Klick aktualisiert das Spiel. Zeitpläne starten Server automatisch neu, sichern sie oder schicken Befehle – auf Wunsch mit Ankündigung im Spiel. Bei Minecraft verwaltest du Spieler, Einstellungen und Plugins/Mods per Klick.\n\nEigene Eggs importierst du als JSON – ähnlich wie bei Pterodactyl, aber ohne Shell-Skripte: Startbefehle laufen nie durch eine Shell, alle Werte werden geprüft.\n\nSteam-Spiele brauchen einen Server mit Intel/AMD (amd64). Minecraft läuft auch auf ARM (z. B. Raspberry Pi).",
+            "author": "Panela",
+            "panela": {
+              "min": "0.12.0"
+            },
+            "icon": "cube",
+            "logo": {
+              "file": "logos/minecraft/2.1.0/logo.svg",
+              "sha256": "0e9b6c9d159cc3bf26865789076e89b056778275b65d9794ea769c7f2e8e0fc9"
+            },
+            "color": "teal",
+            "screenshots": [
+              {
+                "file": "screenshots/minecraft/2.1.0/konsole.jpg",
+                "sha256": "25c9cd9d0a9cc8b8d611bf6ab92c812a656f9a6b1758b17cd4786855c7720dbf",
+                "caption": "Server mit Live-Konsole"
+              }
+            ],
+            "changelog": [
+              {
+                "version": "2.1.0",
+                "date": "2026-12-02",
+                "changes": [
+                  "Offizielle Bilder der Spiele in der Spieleauswahl und Serverliste",
+                  "Zeitpläne: Neustart, Backup, Update, Befehle – täglich, an Wochentagen oder alle X Stunden, mit Ankündigung vorher",
+                  "Neue Spiele: Terraria, Team Fortress 2, Left 4 Dead 2, Counter-Strike: Source, Unturned, Barotrauma, Arma Reforger, Mindustry",
+                  "Minecraft: Velocity-Proxy für Server-Netzwerke"
+                ]
+              },
+              {
+                "version": "2.0.0",
+                "date": "2026-12-02",
+                "changes": [
+                  "Aus Minecraft wird Game Server: Spiele kommen als Eggs (Vorlagen) – eigene Eggs als JSON importierbar",
+                  "Steam-Spiele über SteamCMD: ARK, Valheim, Rust, Palworld, Satisfactory, Project Zomboid, CS2, Garry's Mod, 7 Days to Die",
+                  "Factorio und Minecraft Fabric neu, Java wird bei Bedarf geladen (17, 21, 25)",
+                  "Mehrere Ports pro Server (TCP und UDP), Konsole über stdin oder RCON",
+                  "Dateimanager: Einstellungsdateien im Browser bearbeiten, hoch- und herunterladen",
+                  "Spiel mit einem Klick aktualisieren, Minecraft-Version wechseln",
+                  "Bestehende Minecraft-Server werden automatisch übernommen"
+                ]
+              },
+              {
+                "version": "1.0.0",
+                "date": "2026-12-01",
+                "changes": [
+                  "Erste Version: Server anlegen mit Paper oder Vanilla (ab 1.18, auch 26.x)",
+                  "Live-Konsole, Spieler verwalten, Einstellungen, Backups, Plugins hochladen",
+                  "Port wird automatisch geöffnet, Neustart nach Absturz, Meldungen an Notify"
+                ]
+              }
+            ],
+            "containers": {
+              "main": {
+                "ui": {
+                  "port": 3000
+                },
+                "volumes": {
+                  "data": "/data"
+                },
+                "image": "ghcr.io/johanneshehl/panela-minecraft-main@sha256:6e84f404ca891f43a5a352ad77f68ca37f715f27bf528284bec24c4fb3599995"
+              }
+            },
+            "permissions": [
+              "ports.read",
+              "ports.publish",
+              "events.publish"
+            ]
+          },
+          "sizeBytes": 135225638,
+          "publishedAt": "2026-12-02T16:38:48.911Z"
+        },
         {
           "manifest": {
             "id": "minecraft",
@@ -1809,13 +1887,95 @@
           "publishedAt": "2026-12-01T15:43:55.607Z"
         }
       ]
+    },
+    {
+      "id": "supabase",
+      "versions": [
+        {
+          "manifest": {
+            "id": "supabase",
+            "name": "Supabase Launcher",
+            "version": "1.0.0",
+            "tagline": "Beliebig viele eigene Supabase-Projekte – Datenbank, Auth, Realtime, Storage, Functions",
+            "description": "Supabase selbst gehostet hat normalerweise genau ein Projekt. Mit dem Supabase Launcher legst du auf deinem Server so viele Projekte an, wie du willst – jedes mit eigener Postgres-Datenbank, eigenen Schlüsseln und allen Diensten.\n\nJedes Projekt enthält alles aus dem offiziellen Self-Hosting-Setup: Postgres 17 mit allen Erweiterungen, Auth (E-Mail, Magic Link, Telefon, anonyme Benutzer, OAuth mit Google, GitHub, Apple, Microsoft und 15 weiteren Anbietern, Zwei-Faktor mit Authenticator-App, Telefon und Passkeys), REST- und GraphQL-API, Realtime über WebSockets (Broadcast, Presence, Postgres Changes), Storage mit Bild-Transformationen und S3-Protokoll, Edge Functions (Deno), den Connection Pooler und Supabase Studio.\n\nDie Übersicht sieht aus wie der Projekt-Launcher von Supabase. Pro Projekt stellst du Anmelde-Anbieter, Redirect-URLs, SMTP, SMS, Zwei-Faktor, API und Datenbank-Zugang ein – Dinge, die man bei selbst gehostetem Supabase sonst in Konfigurationsdateien schreiben muss. Mit dem Reverse Proxy bekommt jedes Projekt eine eigene Domain mit HTTPS.\n\nPro Projekt braucht es etwa 2–3 GB Arbeitsspeicher. Beim ersten Projekt werden die Images geladen (ca. 3 GB).\n\nSupabase ist eine Marke der Supabase Inc. – der Launcher ist kein offizielles Supabase-Produkt und nutzt die offenen Images aus dem Self-Hosting-Setup.",
+            "author": "Panela",
+            "panela": {
+              "min": "0.15.0"
+            },
+            "icon": "database",
+            "logo": {
+              "file": "logos/supabase/1.0.0/logo.svg",
+              "sha256": "a54db14404d9fe996a81cbd50dc7c04dca7253fc7ce477acc8b8a637d6dff282"
+            },
+            "color": "green",
+            "changelog": [
+              {
+                "version": "1.0.0",
+                "date": "2026-12-02",
+                "changes": [
+                  "Erste Version: beliebig viele Supabase-Projekte, jedes mit allen Diensten und Studio",
+                  "Übersicht und Projektansicht im Stil des Supabase-Dashboards",
+                  "Auth einstellen: OAuth-Anbieter (Google, GitHub, Apple, …), URLs, SMTP, SMS, Zwei-Faktor",
+                  "Neue API-Schlüssel (sb_publishable/sb_secret) und Legacy-JWTs, Connect-Snippets",
+                  "Eigene Domain mit HTTPS über den Reverse Proxy, Datenbank-Zugang über den Pooler",
+                  "Pausieren, Fortsetzen, Logs je Dienst"
+                ]
+              }
+            ],
+            "containers": {
+              "main": {
+                "ui": {
+                  "port": 3000
+                },
+                "volumes": {
+                  "data": "/data"
+                },
+                "image": "ghcr.io/johanneshehl/panela-supabase-main@sha256:51469f9fd0cc6107fede003ae9bcba41ab870acdfc91fc78f80cb3953de1319e"
+              }
+            },
+            "stackImages": {
+              "db": "ghcr.io/johanneshehl/panela-supabase-stack-db@sha256:d76d289ae55d12eea579cd0d790c50efa006300d23a317dd5370c0cd6867552a",
+              "gateway": "ghcr.io/johanneshehl/panela-supabase-stack-gateway@sha256:c981866e66e55f55c9393a4d9581dd1bd5f28ad1837449b0a22b6c8e6957eea6",
+              "functions": "ghcr.io/johanneshehl/panela-supabase-stack-functions@sha256:edd577b4c48175e159d37ec3a77ab8e949d783f1fea116f34f6cb9b2b2f32454",
+              "pooler": "ghcr.io/johanneshehl/panela-supabase-stack-pooler@sha256:db4431e25cc332812f3d8fc50ba0bd7414cd8d9483f262dc5ccde0da4a8843a1",
+              "studio": "supabase/studio@sha256:4f8a96d736c1bfb5a5459c4027961b40ea5d58c8326cf7ccdd161a8f9a818925",
+              "auth": "supabase/gotrue@sha256:85c8323c05854ba911a8b2968c513e7e1b4cf7ebf75a30124ae923e7127cf01f",
+              "rest": "postgrest/postgrest@sha256:c7cd7e265a85b05248abf53f4473fcec7e327c282d0bd0cf60f1551996d09fcf",
+              "realtime": "supabase/realtime@sha256:d7592d8b5dc9dff915ffe4494b32b55cd3e3453f8a60a36ca24e0a97d46b600d",
+              "storage": "supabase/storage-api@sha256:4d72e2a446855a8c5e9c91b5772b39a28e9f492ef032bb30f2bb9e9749efca6f",
+              "imgproxy": "ghcr.io/imgproxy/imgproxy@sha256:cad8bfc8031d75efaeab622454f62a3e10dd1fe3a21056d40ab67aed812388cb",
+              "meta": "supabase/postgres-meta@sha256:fb86956e979d155e44db9ab3a410177de84030472f71ef9119969c2cd50cc025"
+            },
+            "permissions": [
+              "stacks.manage",
+              "ports.read",
+              "events.publish",
+              "proxy.manage"
+            ],
+            "uses": [
+              "proxy"
+            ]
+          },
+          "sizeBytes": 61411491,
+          "publishedAt": "2026-12-02T16:51:52.231Z"
+        }
+      ]
     }
   ],
   "panela": {
-    "version": "0.14.0",
-    "image": "ghcr.io/johanneshehl/panela@sha256:c34dae9527f07479fa2d1b738ca9eeb02fa253b5903575c5668ee5f33bf1792c",
-    "publishedAt": "2026-12-02T14:11:43.029Z",
+    "version": "0.15.0",
+    "image": "ghcr.io/johanneshehl/panela@sha256:82bf9b56856e072c77369786660b413613e9a4a8c365184a6935ff09f87a8c5a",
+    "publishedAt": "2026-12-02T16:52:07.714Z",
     "changelog": [
+      {
+        "version": "0.15.0",
+        "date": "2026-12-02",
+        "changes": [
+          "Stacks: Apps können eigene Container-Gruppen starten (z. B. ein Supabase-Projekt pro Projekt) – nur mit Images aus dem signierten Manifest",
+          "Neue Berechtigung „stacks.manage“, Ports der Stacks erscheinen unter Ports und im Reverse Proxy",
+          "Seitenleiste: Einträge entfernt, die nur auf eine App weitergeleitet haben (Speicher, Datenbanken, Dateien, Benutzer)"
+        ]
+      },
       {
         "version": "0.14.0",
         "date": "2026-12-02",

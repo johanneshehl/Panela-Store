@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A2A2A"/>
+      <stop offset="1" stop-color="#0E0E0E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.42" cy="0.6" r="0.6">
+      <stop offset="0" stop-color="#3ECF8E" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#3ECF8E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="b1" x1="53.97" y1="54.97" x2="94.16" y2="71.83" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#249361"/>
+      <stop offset="1" stop-color="#3ECF8E"/>
+    </linearGradient>
+    <linearGradient id="b2" x1="36.16" y1="30.58" x2="54.48" y2="65.08" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5BE0A4"/>
+      <stop offset="1" stop-color="#1F9D63"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect width="128" height="128" rx="28" fill="url(#glow)"/>
+  <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="27.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5"/>
+
+  <!-- Blitz -->
+  <g transform="translate(25 27) scale(0.66)">
+    <path d="M63.71 110.28c-2.86 3.6-8.66 1.63-8.73-2.97l-1.01-67.25h45.22c8.19 0 12.76 9.46 7.67 15.88L63.71 110.28Z" fill="url(#b1)"/>
+    <path d="M63.71 110.28c-2.86 3.6-8.66 1.63-8.73-2.97l-1.01-67.25h45.22c8.19 0 12.76 9.46 7.67 15.88L63.71 110.28Z" fill="url(#b2)" fill-opacity="0.2"/>
+    <path d="M45.32 2.07c2.86-3.6 8.66-1.63 8.73 2.97l.44 67.25H9.83c-8.19 0-12.76-9.46-7.67-15.88L45.32 2.07Z" fill="#3ECF8E"/>
+  </g>
+
+  <!-- Launcher-Abzeichen: mehrere Projekte (App-Raster) -->
+  <circle cx="98" cy="30" r="21" fill="#0E0E0E"/>
+  <circle cx="98" cy="30" r="17.5" fill="url(#badge)"/>
+  <rect x="88.5" y="20.5" width="8" height="8" rx="2.2" fill="#FFFFFF"/>
+  <rect x="99.5" y="20.5" width="8" height="8" rx="2.2" fill="#FFFFFF" fill-opacity="0.85"/>
+  <rect x="88.5" y="31.5" width="8" height="8" rx="2.2" fill="#FFFFFF" fill-opacity="0.85"/>
+  <rect x="99.5" y="31.5" width="8" height="8" rx="2.2" fill="#FFFFFF"/>
+</svg>
