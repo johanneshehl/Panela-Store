@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-02T19:26:51.956Z",
+  "generatedAt": "2026-12-02T19:30:02.390Z",
   "apps": [
     {
       "id": "ai",
@@ -1349,6 +1349,160 @@
     {
       "id": "proxy",
       "versions": [
+        {
+          "manifest": {
+            "id": "proxy",
+            "name": "Domains",
+            "version": "2.1.2",
+            "tagline": "Domains, HTTPS, DNS, DynDNS und Cloudflare Tunnel – für Panela und alle Apps",
+            "description": "Domains bringt deine Apps ins Internet: panel.beispiel.de an Panela, api.beispiel.de an ein Supabase-Projekt, home.beispiel.de an ein Gerät in deinem Netz. HTTPS-Zertifikate kommen automatisch von Let's Encrypt – dafür reicht die Freigabe von Port 443, mit Cloudflare sogar ganz ohne offenen Port.\n\nDomains prüft, ob deine DNS-Einträge stimmen: Zeigt die Domain auf diesen Server, liegt sie in deinem Cloudflare-Konto, kommt eine Anfrage wirklich hier an? Mit einem Cloudflare-API-Token setzt Domains die Einträge selbst – ein Klick statt Handarbeit beim Domain-Anbieter.\n\nÄndert sich deine IP (z. B. zu Hause), zieht DynDNS die Einträge automatisch nach – direkt über die Cloudflare-API, über einen Cloudflare Worker (Domains erzeugt den Code für dich, dein Token bleibt bei Cloudflare) oder über Update-Adressen wie DuckDNS. Für Spiele-Server legt Domains SRV-Einträge an: mc.beispiel.de führt zum richtigen Port, auch wenn er sich ändert.\n\nNoch einfacher geht es mit Cloudflare Tunnel: keine Portfreigabe im Router, keine feste IP, funktioniert auch hinter CGNAT. Domains richtet den Tunnel auf Wunsch komplett selbst ein.\n\nDazu Port-Weiterleitungen (TCP/UDP), Login-Schutz mit dem Auth Guard, WebSockets und ein Protokoll aller Anfragen. Andere Apps nutzen Domains über den Service „proxy“ – der Supabase Launcher zeigt z. B. die Domains seiner Projekte an.",
+            "author": "Panela",
+            "panela": {
+              "min": "0.16.0"
+            },
+            "icon": "globe",
+            "color": "blue",
+            "changelog": [
+              {
+                "version": "2.1.2",
+                "date": "2026-12-02",
+                "changes": [
+                  "Andere Apps (z. B. Supabase Launcher) bekommen bei HTTPS-Domains immer die https://-Adresse, auch solange das Zertifikat noch geholt wird"
+                ]
+              },
+              {
+                "version": "2.1.1",
+                "date": "2026-12-02",
+                "changes": [
+                  "Keine endlose Umleitung mehr, wenn das Login-Portal des Auth Guard auf dieselbe Domain zeigt – stattdessen eine klare Meldung",
+                  "Domains mit Ziel Panela brauchen keinen zusätzlichen Login über „Alle Websites schützen“ (Panela hat einen eigenen)",
+                  "Hinweis bei der Domain, wenn sie im Auth Guard als Portal eingetragen ist"
+                ]
+              },
+              {
+                "version": "2.1.0",
+                "date": "2026-12-02",
+                "changes": [
+                  "Let's Encrypt prüft jetzt über Port 443 (TLS-ALPN-01) – Port 80 muss nicht mehr offen sein",
+                  "Mit Cloudflare: Prüfung per DNS (DNS-01), ganz ohne offenen Port und auch für *.domain",
+                  "Prüfverfahren unter „Zertifikate“ wählbar (automatisch, Port 443, DNS, Port 80)",
+                  "Verständliche Fehlermeldungen, wenn Let's Encrypt den Server nicht erreicht",
+                  "Erreichbarkeits-Prüfung klappt auch, wenn nur Port 443 offen ist"
+                ]
+              },
+              {
+                "version": "2.0.0",
+                "date": "2026-12-02",
+                "changes": [
+                  "Aus „Reverse Proxy“ wird „Domains“ – neue Oberfläche mit Übersicht, Domains, DNS, DynDNS, Tunnel und Zertifikaten",
+                  "DNS-Prüfung: zeigt die Domain auf diesen Server, liegt sie in deinem Cloudflare-Konto, kommt eine Anfrage hier an?",
+                  "Cloudflare-API: DNS-Einträge per Klick setzen, beim Anlegen einer Domain automatisch",
+                  "DynDNS: IP automatisch aktualisieren – über die Cloudflare-API, einen Cloudflare Worker (Code wird erzeugt) oder Update-URLs (DuckDNS & Co.)",
+                  "SRV-Einträge für Spiele-Server: der Port kommt aus Panela und zieht bei Änderungen nach",
+                  "Cloudflare Tunnel: ohne Portfreigabe und ohne feste IP – auf Wunsch vollautomatisch eingerichtet",
+                  "Ports von Stacks (z. B. Supabase-Projekten) als Ziel; Service-Aktion „routes-for“ für andere Apps"
+                ]
+              },
+              {
+                "version": "1.4.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Folgt dem Schalter „Alle Websites schützen“ im Auth Guard",
+                  "Pro Route: wie eingestellt, immer mit Login oder immer offen (Ausnahme)"
+                ]
+              },
+              {
+                "version": "1.3.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Routen „Nur mit Login“: Besucher melden sich erst im Login-Portal des Auth Guard an",
+                  "Optional nur bestimmte Benutzer; die Website bekommt X-Auth-User mitgeschickt"
+                ]
+              },
+              {
+                "version": "1.2.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Beim Weiterleiten sofort sehen, ob der Port frei ist – sonst mit Vorschlag für den nächsten freien",
+                  "Prüft, ob das Ziel antwortet, im Dialog und in der Liste"
+                ]
+              },
+              {
+                "version": "1.1.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Port-Weiterleitung: ein Port des Servers an eine App oder Adresse, TCP, UDP oder beides",
+                  "Panela öffnet den Port dafür auf dem Server (braucht Panela 0.7.0)"
+                ]
+              },
+              {
+                "version": "1.0.0",
+                "date": "2026-11-30",
+                "changes": [
+                  "Erste Version: Domains an Panela, Apps oder Adressen weiterleiten",
+                  "HTTPS mit Let's Encrypt (automatisch erneuert), selbst signiert oder eigenes Zertifikat",
+                  "WebSockets, Umleitung auf HTTPS, Protokoll der letzten Anfragen",
+                  "Service „proxy“: Apps richten sich selbst eine Domain ein"
+                ]
+              }
+            ],
+            "containers": {
+              "main": {
+                "ui": {
+                  "port": 3000
+                },
+                "volumes": {
+                  "data": "/data"
+                },
+                "limits": {
+                  "ram": "256M",
+                  "cpu": 1
+                },
+                "image": "ghcr.io/johanneshehl/panela-proxy-main@sha256:94cfd4cc23ed8e3662d58dd23645e4c5372c8ee16dbb3d8a1fd1313e911bcc2d"
+              }
+            },
+            "ports": [
+              {
+                "name": "http",
+                "container": "main",
+                "internal": 8080,
+                "default": 80,
+                "protocol": "tcp"
+              },
+              {
+                "name": "https",
+                "container": "main",
+                "internal": 8443,
+                "default": 443,
+                "protocol": "tcp"
+              }
+            ],
+            "permissions": [
+              "apps.read",
+              "events.publish",
+              "proxy.forward",
+              "ports.read",
+              "ports.publish",
+              "auth.verify",
+              "stacks.manage"
+            ],
+            "uses": [
+              "auth"
+            ],
+            "provides": [
+              "proxy"
+            ],
+            "logo": {
+              "file": "logos/proxy/2.1.2/logo.svg",
+              "sha256": "46e5f594cff92dadab92d7499c2ff120d0d0c0824eb7175772daf5787e9e6e75"
+            },
+            "stackImages": {
+              "cloudflared": "cloudflare/cloudflared@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6"
+            }
+          },
+          "sizeBytes": 63685462,
+          "publishedAt": "2026-12-02T19:30:02.389Z"
+        },
         {
           "manifest": {
             "id": "proxy",
