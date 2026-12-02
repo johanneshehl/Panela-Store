@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-02T13:37:27.792Z",
+  "generatedAt": "2026-12-02T14:11:43.032Z",
   "apps": [
     {
       "id": "ai",
@@ -630,6 +630,74 @@
     {
       "id": "minecraft",
       "versions": [
+        {
+          "manifest": {
+            "id": "minecraft",
+            "name": "Game Server",
+            "version": "2.0.0",
+            "tagline": "Spiele-Server hosten – Minecraft, ARK, Valheim, Rust, Palworld und mehr, mit Eggs",
+            "description": "Mit Game Server hostest du eigene Spiele-Server auf deinem Server – so viele, wie Arbeitsspeicher und Platz hergeben.\n\nDu wählst ein Spiel aus den Eggs (Vorlagen): Minecraft (Paper, Vanilla, Fabric), Steam-Spiele wie ARK: Survival Evolved, Valheim, Rust, Palworld, Satisfactory, Project Zomboid, Counter-Strike 2, Garry's Mod, 7 Days to Die – oder Factorio. Panela lädt den Server herunter (Steam-Spiele über SteamCMD), öffnet die Ports und startet ihn.\n\nIn der Konsole siehst du live, was passiert, und schickst Befehle – bei ARK und Rust über RCON. Im Dateimanager bearbeitest du Einstellungsdateien direkt im Browser. Backups sichern den Spielstand, ein Klick aktualisiert das Spiel. Bei Minecraft verwaltest du Spieler, Einstellungen und Plugins/Mods per Klick.\n\nEigene Eggs importierst du als JSON – ähnlich wie bei Pterodactyl, aber ohne Shell-Skripte: Startbefehle laufen nie durch eine Shell, alle Werte werden geprüft.\n\nSteam-Spiele brauchen einen Server mit Intel/AMD (amd64). Minecraft läuft auch auf ARM (z. B. Raspberry Pi).",
+            "author": "Panela",
+            "panela": {
+              "min": "0.12.0"
+            },
+            "icon": "cube",
+            "logo": {
+              "file": "logos/minecraft/2.0.0/logo.svg",
+              "sha256": "0e9b6c9d159cc3bf26865789076e89b056778275b65d9794ea769c7f2e8e0fc9"
+            },
+            "color": "teal",
+            "screenshots": [
+              {
+                "file": "screenshots/minecraft/2.0.0/konsole.jpg",
+                "sha256": "25c9cd9d0a9cc8b8d611bf6ab92c812a656f9a6b1758b17cd4786855c7720dbf",
+                "caption": "Server mit Live-Konsole"
+              }
+            ],
+            "changelog": [
+              {
+                "version": "2.0.0",
+                "date": "2026-12-02",
+                "changes": [
+                  "Aus Minecraft wird Game Server: Spiele kommen als Eggs (Vorlagen) – eigene Eggs als JSON importierbar",
+                  "Steam-Spiele über SteamCMD: ARK, Valheim, Rust, Palworld, Satisfactory, Project Zomboid, CS2, Garry's Mod, 7 Days to Die",
+                  "Factorio und Minecraft Fabric neu, Java wird bei Bedarf geladen (17, 21, 25)",
+                  "Mehrere Ports pro Server (TCP und UDP), Konsole über stdin oder RCON",
+                  "Dateimanager: Einstellungsdateien im Browser bearbeiten, hoch- und herunterladen",
+                  "Spiel mit einem Klick aktualisieren, Minecraft-Version wechseln",
+                  "Bestehende Minecraft-Server werden automatisch übernommen"
+                ]
+              },
+              {
+                "version": "1.0.0",
+                "date": "2026-12-01",
+                "changes": [
+                  "Erste Version: Server anlegen mit Paper oder Vanilla (ab 1.18, auch 26.x)",
+                  "Live-Konsole, Spieler verwalten, Einstellungen, Backups, Plugins hochladen",
+                  "Port wird automatisch geöffnet, Neustart nach Absturz, Meldungen an Notify"
+                ]
+              }
+            ],
+            "containers": {
+              "main": {
+                "ui": {
+                  "port": 3000
+                },
+                "volumes": {
+                  "data": "/data"
+                },
+                "image": "ghcr.io/johanneshehl/panela-minecraft-main@sha256:19abfb881ab24e3759ff9f38d63482f4e177492c84631617217cdf80abcda299"
+              }
+            },
+            "permissions": [
+              "ports.read",
+              "ports.publish",
+              "events.publish"
+            ]
+          },
+          "sizeBytes": 135214829,
+          "publishedAt": "2026-12-02T14:11:26.046Z"
+        },
         {
           "manifest": {
             "id": "minecraft",
@@ -1744,10 +1812,18 @@
     }
   ],
   "panela": {
-    "version": "0.13.0",
-    "image": "ghcr.io/johanneshehl/panela@sha256:318d398ffacd5fe368324b9811f840fa148ff25e650f5e5a357dd028a1101415",
-    "publishedAt": "2026-12-02T13:37:27.790Z",
+    "version": "0.14.0",
+    "image": "ghcr.io/johanneshehl/panela@sha256:c34dae9527f07479fa2d1b738ca9eeb02fa253b5903575c5668ee5f33bf1792c",
+    "publishedAt": "2026-12-02T14:11:43.029Z",
     "changelog": [
+      {
+        "version": "0.14.0",
+        "date": "2026-12-02",
+        "changes": [
+          "Größere Seitenleiste mit App-Icons, die Apps lassen sich auf- und zuklappen",
+          "Übersicht: Apps wie auf dem Handy – nur Icon und Name"
+        ]
+      },
       {
         "version": "0.13.0",
         "date": "2026-12-02",
